@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for Khairrel Muzakir</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a nicer script font --><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for a soft, aesthetic look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Soft Pink/Lavender */
+            min-height: 100vh;
+        }
+        /* Custom animation for the heart */
+        @keyframes pulse-heart {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .heart-pulse {
+            animation: pulse-heart 1.5s infinite;
+        }
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Style for the 'Your Person' photo */
+        .lover-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e94e77; /* primary-pink */
+            box-shadow: 0 0 15px rgba(233, 78, 119, 0.4);
+            transition: transform 0.3s ease-in-out;
+        }
+        .lover-photo:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+        /* Mountain Path Styling */
+        #mountain-track {
+            height: 96px; /* Increased height for mountain visual */
+            background-color: #d1fae5; /* Light green/teal to suggest sky and light terrain */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Added tilt effect to suggest climbing */
+            transform: skewY(-2deg);
+            transform-origin: bottom left;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        #love-meter-path {
+            /* This represents the path completed */
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%); /* Green path gradient */
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            transition: width 1s ease-in-out;
+            position: absolute;
+            height: 100%;
+            left: 0;
+            top: 0;
+            /* Match mountain-track border-radius for clean fit */
+            border-radius: 0.75rem; 
+        }
+        .climb-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(233, 78, 119, 0.4);
+        }
+        .climb-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(233, 78, 119, 0.6);
+        }
+        /* Climber Icon Styling */
+        #climber-icon-wrapper {
+            transition: left 1s ease-in-out, transform 0.3s ease-in-out;
+            z-index: 20;
+            /* Counteract the skew of the track for visual realism */
+            transform: translateY(-50%) skewY(2deg); 
+            position: absolute;
+            top: 50%;
+        }
+        #summit-flag {
+            /* Counteract the skew */
+            transform: translate(-50%, -100%) skewY(2deg);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#e94e77', /* Deeper, vibrant pink */
+                        'secondary-lavender': '#a78bfa', /* Purple-ish */
+                        'light-pink': '#ffe4e6', /* Very light pink */
+                        'medium-pink': '#fbcfe8', /* Slightly darker light pink */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center p-4">
+    <!-- Main Message Card --><div id="message-card" class="bg-white max-w-2xl w-full p-8 md:p-12 rounded-3xl shadow-2xl transition-all duration-500 ease-in-out transform hover:shadow-primary-primary-pink/50 border-4 border-primary-pink/20">
+
+        <!-- Initial Display --><div id="initial-state" class="text-center">
+            <svg class="w-16 h-16 mx-auto text-primary-pink mb-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V14a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"></path>
+            </svg>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2">
+                Hey, Khairrel Muzakir!
+            </h1>
+            <p class="text-lg text-gray-600 mb-8">
+                There's something super special waiting here just for you.
+            </p>
+            <button id="reveal-button" class="w-full sm:w-auto px-8 py-3 bg-primary-pink text-white font-bold rounded-full shadow-lg hover:bg-red-600 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary-pink/50">
+                Tap to Reveal the Message & Game!
+            </button>
+        </div>
+
+        <!-- Hidden Message Content --><div id="message-content" class="text-center hidden transition-opacity duration-1000">
+            <!-- Heart Icon --><svg id="animated-heart" class="w-16 h-16 mx-auto text-primary-pink mb-6 heart-pulse" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+            </svg>
+
+            <!-- Main Text --><h2 class="text-3xl md:text-4xl font-extrabold text-primary-pink mb-4">
+                To My Amazing Muzakir!
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                Every single day I spend with you feels like a gift. You're the kindest, strongest, and most supportive person I know, and you bring so much joy into my life. Thank you for being my constant.
+            </p>
+            <p class="text-xl text-gray-700 leading-relaxed mb-8 font-semibold">
+                I love you always and forever. ❤️
+            </p>
+
+            <!-- Your Photo --><div class="my-8">
+                <p class="text-lg text-gray-600 mb-4">From the one who loves you always:</p>
+                <!-- Remember to replace 'YOUR_PHOTO_URL_HERE' with your actual image link and 'Your Name Here' with your name! -->
+                <img src="images/leya.jpg" onerror="this.onerror=null; this.src='https://placehold.co/120x120/a78bfa/ffffff?text=Your+Photo';" alt="The one who loves you" class="lover-photo mx-auto">
+                <p class="text-primary-pink text-xl font-bold mt-4">Leya</p>
+            </div>
+
+            <!-- Game Section: The Climb to Our Future --><div class="mt-12 pt-8 border-t-2 border-secondary-lavender/40" id="game-section">
+                <h3 class="text-2xl md:text-3xl font-extrabold text-secondary-lavender mb-4">
+                    Muzakir's Ascent: The Climb to Our Future ⛰️
+                </h3>
+                <p class="text-lg text-gray-700 mb-6">
+                    Hard work and commitment build the best futures. Click the button to progress through the milestones of our relationship!
+                </p>
+
+                <!-- Progress Bar / Mountain Path (The Mountain) -->
+                <div id="mountain-track" class="w-full rounded-xl relative overflow-hidden shadow-inner">
+                    <!-- The path climbed so far -->
+                    <div id="love-meter-path" class="h-full absolute bottom-0 left-0" style="width: 0%"></div>
+                    
+                    <!-- Climber Icon (Now positioned absolutely for movement) -->
+                    <div id="climber-icon-wrapper" class="absolute w-8 h-8 flex items-center justify-center transition-all duration-1000 ease-in-out" style="left: -16px;">
+                        <svg class="w-8 h-8 text-primary-pink drop-shadow-md" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Hiker icon - representing Khairrel's dedicated effort -->
+                            <path d="M12 2a4 4 0 100 8 4 4 0 000-8zm-7 9h14c1.1 0 2 .9 2 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8c0-1.1.9-2 2-2zm7 2v8h2v-8h-2z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Summit Flag at the End (Hidden initially) -->
+                    <div id="summit-flag" class="absolute right-0 text-2xl opacity-0 transition-opacity duration-1000" style="top: 50%;">
+                        <span role="img" aria-label="Summit Flag">🚩</span>
+                    </div>
+                </div>
+
+                <!-- Milestone Content & Dynamic Encouragement -->
+                <div id="milestone-container" class="space-y-4 p-4 bg-medium-pink/20 rounded-xl shadow-inner">
+                    <p id="milestone-title" class="text-2xl font-bold text-gray-800">Ready for the Climb!</p>
+                    <p id="milestone-instruction" class="text-lg text-gray-700">Hit the button below to start our journey together.</p>
+                    <p id="encouragement-message" class="text-xl font-semibold text-primary-pink h-6 transition-opacity duration-300 opacity-0"></p>
+                </div>
+                
+                <!-- Action Button -->
+                <button id="climb-button" class="climb-button w-full sm:w-auto mt-6 px-10 py-4 bg-primary-pink text-white font-bold rounded-xl shadow-lg hover:bg-red-600 transition duration-300 transform focus:outline-none" onclick="climbStep()">
+                    Start Our Climb!
+                </button>
+
+                <!-- Final Message Section (Hidden initially) -->
+                <div id="final-message-box" class="hidden mt-8 p-6 bg-secondary-lavender text-white rounded-xl shadow-lg">
+                    <h4 class="text-3xl font-extrabold mb-3">Summit Reached! 🏆</h4>
+                    <p id="final-message" class="text-xl"></p>
+                </div>
+            </div>
+
+            <!-- Personal Signature --><div class="mt-10 border-t pt-6 border-secondary-lavender/50">
+                <p class="text-secondary-lavender text-xl font-script italic">
+                    — Forever yours, [Leya]
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GAME DATA ---
+        // Milestones are now tied to cumulative progress percentage (not index)
+        const milestones = [
+            { goal: 0, title: "The Base Camp of Commitment 🏕️", instruction: "Hit the button to accept the promise: 'I promise to always listen and support your dreams, and make you mine the right way.'", actionText: "Accept Commitment & Start Climbing!" },
+            { goal: 35, title: "Scaling the Wall of Trust 🤝", instruction: "You've earned this rest spot! Click to affirm: 'Our love is strong because we build trust every single day.'", actionText: "Affirm Trust (Climb Higher!)" },
+            { goal: 70, title: "Crossing the Bridge of Shared Goals 🌉", instruction: "Almost to the ridge! Click to confirm: 'I will always work hard towards our shared future and happiness.'", actionText: "Commit to Our Future (Push Forward!)" },
+            { goal: 100, title: "The Summit of Eternal Love! ❤️", instruction: "You are at the top! This view is our reward for working hard for us. Click below to claim your prize.", actionText: "Claim Your Victory & My Heart!" }
+        ];
+
+        const encouragementMessages = [
+            "Great effort, Khairrel!",
+            "You're doing amazing!",
+            "Keep climbing for our future!",
+            "Hard work pays off!",
+            "One step closer to the summit!",
+            "You got this, my love!",
+            "That was a strong step!",
+            "The view is worth the climb!",
+        ];
+
+        let currentProgress = 0;
+        let currentMilestoneIndex = 0;
+        
+        // --- DOM ELEMENTS ---
+        const initialState = document.getElementById('initial-state');
+        const messageContent = document.getElementById('message-content');
+        const milestoneTitle = document.getElementById('milestone-title');
+        const milestoneInstruction = document.getElementById('milestone-instruction');
+        const climbButton = document.getElementById('climb-button');
+        const loveMeterPath = document.getElementById('love-meter-path');
+        const finalMessageBox = document.getElementById('final-message-box');
+        const finalMessageElement = document.getElementById('final-message');
+        const climberIconWrapper = document.getElementById('climber-icon-wrapper');
+        const summitFlag = document.getElementById('summit-flag');
+        const encouragementElement = document.getElementById('encouragement-message');
+
+        // --- GAME LOGIC FUNCTIONS ---
+
+        function showEncouragement() {
+            // Pick a random message
+            const message = encouragementMessages[Math.floor(Math.random() * encouragementMessages.length)];
+            
+            // Display and fade out
+            encouragementElement.textContent = message;
+            encouragementElement.style.opacity = '1';
+            
+            setTimeout(() => {
+                encouragementElement.style.opacity = '0';
+            }, 700);
+        }
+
+        function updateMilestoneDisplay() {
+            // Ensure progress is capped at 100
+            currentProgress = Math.min(currentProgress, 100);
+
+            // 1. Update Love Meter Path (the filled path)
+            loveMeterPath.style.width = `${currentProgress}%`;
+
+            // 2. Move Climber Icon
+            // The icon wrapper is w-8 (32px wide). We offset by half (16px) to center it.
+            climberIconWrapper.style.left = `calc(${currentProgress}% - 16px)`;
+
+            // 3. Check for new milestone
+            let nextMilestoneIndex = currentMilestoneIndex;
+            for (let i = currentMilestoneIndex + 1; i < milestones.length; i++) {
+                if (currentProgress >= milestones[i].goal) {
+                    nextMilestoneIndex = i;
+                } else {
+                    break; 
+                }
+            }
+
+            if (nextMilestoneIndex > currentMilestoneIndex) {
+                currentMilestoneIndex = nextMilestoneIndex;
+                const m = milestones[currentMilestoneIndex];
+                
+                // Update milestone content
+                milestoneTitle.textContent = m.title;
+                milestoneInstruction.textContent = m.instruction;
+                climbButton.textContent = m.actionText;
+            }
+
+            // 4. Check for final success
+            if (currentProgress >= 100) {
+                showFinalSuccess();
+            }
+        }
+
+        function climbStep() {
+            if (currentProgress >= 100) {
+                // If the summit is reached, just show the final message
+                showFinalSuccess();
+                return;
+            }
+
+            // Generate a random progress step (effort) between 5% and 15%
+            const step = Math.random() * 10 + 5; 
+            currentProgress += step;
+            
+            showEncouragement();
+            updateMilestoneDisplay();
+        }
+
+        function showFinalSuccess() {
+            climbButton.classList.add('hidden');
+            document.getElementById('milestone-container').classList.add('hidden');
+            finalMessageBox.classList.remove('hidden');
+
+            // Final state updates
+            loveMeterPath.style.width = '100%'; 
+            climberIconWrapper.style.left = `calc(100% - 16px)`; 
+            summitFlag.style.opacity = '1';
+
+            finalMessageElement.innerHTML = `
+                **Congratulations, Khairrel!** You successfully reached the summit of our shared future.
+                You prove every day that you're willing to put in the effort for us.
+                Thank you for being my constant, dedicated partner.
+                <br><br>
+                **I love you, and you are all mine, the right way!**
+            `;
+        }
+
+        // --- INITIAL REVEAL SETUP ---
+        document.getElementById('reveal-button').addEventListener('click', function() {
+            // Hide the initial content
+            initialState.classList.add('hidden');
+
+            // Show the message content
+            messageContent.classList.remove('hidden');
+
+            // Initialize the milestone display (start at index 0)
+            updateMilestoneDisplay(); 
+
+            // Update button text to the first milestone's action text
+            climbButton.textContent = milestones[0].actionText;
+
+            // Optional: Scroll to the top of the message
+            document.getElementById('message-card').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
